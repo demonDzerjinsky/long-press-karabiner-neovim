@@ -1,0 +1,175 @@
+{
+  "title": "Vim/Neovim Normal & Visual Mode: Long-Press j/k/l Cursor Repeat",
+  "rules": [
+    {
+      "description": "In Vim/Neovim Normal & Visual mode, allow a 250ms modifier chord window on j (Cmd), k (Opt), l (Ctrl), then repeat j/k/l on long-press",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "j",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_command",
+              "lazy": true
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "j"
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "j"
+            }
+          ],
+          "parameters": {
+            "basic.to_if_alone_timeout_milliseconds": 250,
+            "basic.to_if_held_down_threshold_milliseconds": 250
+          },
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "vim_normal_mode",
+              "value": 1
+            },
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^org\\.alacritty$",
+                "^io\\.alacritty$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.neovide\\.neovide$",
+                "^org\\.vim\\.MacVim$"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "k",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_option",
+              "lazy": true
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "k"
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "k"
+            }
+          ],
+          "parameters": {
+            "basic.to_if_alone_timeout_milliseconds": 250,
+            "basic.to_if_held_down_threshold_milliseconds": 250
+          },
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "vim_normal_mode",
+              "value": 1
+            },
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^org\\.alacritty$",
+                "^io\\.alacritty$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.neovide\\.neovide$",
+                "^org\\.vim\\.MacVim$"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "l",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_control",
+              "lazy": true
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "l"
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "l"
+            }
+          ],
+          "parameters": {
+            "basic.to_if_alone_timeout_milliseconds": 250,
+            "basic.to_if_held_down_threshold_milliseconds": 250
+          },
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "vim_normal_mode",
+              "value": 1
+            },
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^org\\.alacritty$",
+                "^io\\.alacritty$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.neovide\\.neovide$",
+                "^org\\.vim\\.MacVim$"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
