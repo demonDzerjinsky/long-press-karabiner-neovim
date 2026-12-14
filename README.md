@@ -35,6 +35,13 @@ This setup makes `j`, `k`, and `l` **mode-aware** in Vim/Neovim:
 
 ### 1. Install the Karabiner-Elements Rule
 
+Make shure Karabiner-Elements installed, install and configure home row base rules:
+```bash
+brew install --cask karabiner-elements
+```
+Home row base rules example:
+[`karabiner-base.json`](karabiner/karabiner-base.json)
+
 Copy the complex modification JSON into Karabiner's assets directory:
 
 ```bash
